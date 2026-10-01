@@ -8,10 +8,12 @@ import { FaGoogle } from "react-icons/fa6";
 import { TbChartBubble } from "react-icons/tb";
 import Input from "@/components/ui/input";
 import { getLoginData } from "./loginAction";
+import { useForm } from "react-hook-form";
 
 export default function Page() {
   const [showPassword, setShowPassword] = useState(false);
-
+  const { register } = useForm();
+  const { name, ref, onChange, onBlur } = register("email");
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden relative">
       {/* Global Bfackground Decorative Elements */}
