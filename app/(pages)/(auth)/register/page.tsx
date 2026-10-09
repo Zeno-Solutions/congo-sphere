@@ -8,8 +8,18 @@ import { FaApple } from "react-icons/fa";
 import { FaGoogle } from "react-icons/fa6";
 import { TbChartBubble } from "react-icons/tb";
 import { registerAction } from "./rgisterAction";
+import { Controller, useForm } from "react-hook-form";
+import { DevTool } from "@hookform/devtools";
 export default function Page() {
+  type FormData = {
+    name: string;
+    username: string;
+    email: string;
+    password: string;
+  };
   const [showPassword, setShowPassword] = useState(false);
+  const form = useForm<FormData>();
+  const { register, control } = form;
 
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden relative">
@@ -92,10 +102,14 @@ export default function Page() {
                       Full Name
                     </label>
                     <Input
-                      name="name"
                       placeholder="John Doe"
                       type="text"
-                      required
+                      {...register("name", {
+                        required: {
+                          value: true,
+                          message: "name is required",
+                        },
+                      })}
                     />
                   </div>
                   {/* Username Field */}
@@ -104,10 +118,14 @@ export default function Page() {
                       Username
                     </label>
                     <Input
-                      name="username"
                       placeholder="johndoe"
                       type="text"
-                      required
+                      {...register("username", {
+                        required: {
+                          value: true,
+                          message: "username is required",
+                        },
+                      })}
                     />
                   </div>
                 </div>
@@ -119,10 +137,18 @@ export default function Page() {
                   </label>
                   <div className="relative">
                     <Input
-                      name="email"
                       placeholder="john@example.com"
                       type="email"
-                      required
+                      {...register("email", {
+                        required: {
+                          value: true,
+                          message: "email is required",
+                        },
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: " invalid format",
+                        },
+                      })}
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-tertiary text-xl">
                       <Mail />
@@ -139,10 +165,14 @@ export default function Page() {
                   </div>
                   <div className="relative">
                     <Input
-                      name="password"
                       placeholder="••••••••"
                       type={showPassword ? "text" : "password"}
-                      required
+                      {...register("password", {
+                        required: {
+                          value: true,
+                          message: "password is required",
+                        },
+                      })}
                     />
                     <button
                       type="button"
@@ -215,6 +245,7 @@ export default function Page() {
           </div>
         </div>
       </main>
+      <DevTool control={control} />
     </div>
   );
 }
