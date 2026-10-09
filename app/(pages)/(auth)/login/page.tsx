@@ -8,10 +8,13 @@ import { FaGoogle } from "react-icons/fa6";
 import { TbChartBubble } from "react-icons/tb";
 import Input from "@/components/ui/input";
 import { getLoginData } from "./loginAction";
+import { useForm } from "react-hook-form";
+import { DevTool } from "@hookform/devtools";
 
 export default function Page() {
   const [showPassword, setShowPassword] = useState(false);
-
+  const form = useForm();
+  const { register } = form;
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden relative">
       {/* Global Bfackground Decorative Elements */}
@@ -88,10 +91,10 @@ export default function Page() {
                   </label>
                   <div className="relative">
                     <Input
-                      name="email"
                       placeholder="john@example.com"
                       type="email"
                       required
+                      {...register("email")}
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-tertiary text-xl">
                       <Mail />
@@ -115,10 +118,10 @@ export default function Page() {
                   </div>
                   <div className="relative">
                     <Input
-                      name="password"
                       placeholder="••••••••"
                       type={showPassword ? "text" : "password"}
                       required
+                      {...register("password")}
                     />
                     <button
                       type="button"
@@ -190,6 +193,7 @@ export default function Page() {
             </p>
           </div>
         </div>
+        <DevTool control={form.control} />
       </main>
     </div>
   );

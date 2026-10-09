@@ -3,7 +3,7 @@ import { backend } from "@/api/test";
 
 async function fetchEvents() {
   try {
-    const response = await fetch("https://api.congo-sphere.lemy.dev/events");
+    const response = await fetch("http://localhost:8000/el");
 
     if (!response.ok) {
       throw new Error("Failed to fetch events");
