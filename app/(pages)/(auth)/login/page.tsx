@@ -12,9 +12,19 @@ import { useForm } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
 
 export default function Page() {
+  /*type de données pour le formulaire de connexion*/
+  type FormData = {
+    email: string;
+    password: string;
+  };
   const [showPassword, setShowPassword] = useState(false);
-  const form = useForm();
-  const { register } = form;
+  const form = useForm<FormData>();
+  const { register, control, handleSubmit, formState } = form;
+  const { errors } = formState;
+
+  const onSubmit = (data: FormData) => {
+    console.log("Form Data:", data);
+  };
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden relative">
       {/* Global Bfackground Decorative Elements */}
@@ -83,7 +93,12 @@ export default function Page() {
                 </p>
               </div>
 
-              <form className="space-y-6" action={getLoginData}>
+              <form
+                className="space-y-6"
+                action={getLoginData}
+                onSubmit={handleSubmit(onSubmit)}
+                noValidate
+              >
                 {/* Email Field */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold font-label uppercase tracking-widest text-on-surface-variant ml-1">
@@ -94,12 +109,27 @@ export default function Page() {
                       placeholder="john@example.com"
                       type="email"
                       required
-                      {...register("email")}
+                      {...register("email", {
+                        required: { value: true, message: "Email is required" },
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Format invalide",
+                        },
+                      })}
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-tertiary text-xl">
                       <Mail />
                     </span>
                   </div>
+                  <p
+                    className={
+                      errors.email
+                        ? `text-red-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        : "hidden "
+                    }
+                  >
+                    {errors.email?.message}
+                  </p>
                 </div>
 
                 {/* Password Field */}
@@ -121,7 +151,12 @@ export default function Page() {
                       placeholder="••••••••"
                       type={showPassword ? "text" : "password"}
                       required
-                      {...register("password")}
+                      {...register("password", {
+                        required: {
+                          value: true,
+                          message: "password is required",
+                        },
+                      })}
                     />
                     <button
                       type="button"
@@ -131,6 +166,19 @@ export default function Page() {
                       {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                     </button>
                   </div>
+                  {!errors.email ? (
+                    <p
+                      className={
+                        errors.password
+                          ? `text-red-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                          : "hidden"
+                      }
+                    >
+                      {errors.password?.message}
+                    </p>
+                  ) : (
+                    <p className="hidden"></p>
+                  )}
                 </div>
 
                 {/* Submit Button */}
@@ -193,8 +241,8 @@ export default function Page() {
             </p>
           </div>
         </div>
-        <DevTool control={form.control} />
       </main>
+      <DevTool control={control} />
     </div>
   );
 }
