@@ -8,7 +8,7 @@ import { FaApple } from "react-icons/fa";
 import { FaGoogle } from "react-icons/fa6";
 import { TbChartBubble } from "react-icons/tb";
 import { registerAction } from "./rgisterAction";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
 export default function Page() {
   type FormData = {
@@ -19,7 +19,11 @@ export default function Page() {
   };
   const [showPassword, setShowPassword] = useState(false);
   const form = useForm<FormData>();
-  const { register, control } = form;
+  const { register, control, formState, handleSubmit } = form;
+  const { errors } = formState;
+  const onSubmit = (data: FormData) => {
+    console.log("Form Data:", data);
+  };
 
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden relative">
@@ -94,7 +98,12 @@ export default function Page() {
                 </p>
               </div>
 
-              <form className="space-y-6" action={registerAction}>
+              <form
+                className="space-y-6"
+                action={registerAction}
+                onSubmit={handleSubmit(onSubmit)}
+                noValidate
+              >
                 <div className="grid grid-cols-2b gap-4">
                   {/* Name Field */}
                   <div className="space-y-2">
@@ -112,6 +121,15 @@ export default function Page() {
                       })}
                     />
                   </div>
+                  <p
+                    className={
+                      errors.name
+                        ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        : "hidden "
+                    }
+                  >
+                    {errors.name?.message}
+                  </p>
                   {/* Username Field */}
                   <div className="space-y-2">
                     <label className="text-xs font-bold font-label uppercase tracking-widest text-on-surface-variant ml-1">
@@ -128,6 +146,15 @@ export default function Page() {
                       })}
                     />
                   </div>
+                  <p
+                    className={
+                      errors.username
+                        ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        : "hidden "
+                    }
+                  >
+                    {errors.username?.message}
+                  </p>
                 </div>
 
                 {/* Email Field */}
@@ -154,6 +181,15 @@ export default function Page() {
                       <Mail />
                     </span>
                   </div>
+                  <p
+                    className={
+                      errors.email
+                        ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        : "hidden "
+                    }
+                  >
+                    {errors.email?.message}
+                  </p>
                 </div>
 
                 {/* Password Field */}
@@ -182,6 +218,15 @@ export default function Page() {
                       {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                     </button>
                   </div>
+                  <p
+                    className={
+                      errors.password
+                        ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        : "hidden "
+                    }
+                  >
+                    {errors.password?.message}
+                  </p>
                 </div>
 
                 {/* Submit Button */}
