@@ -124,7 +124,7 @@ export default function Page() {
                   <p
                     className={
                       errors.email
-                        ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                        ? `text-red-600 border bg-pink-300/70 font-bold pl-2 py-2 rounded-md`
                         : "hidden "
                     }
                   >
@@ -170,7 +170,7 @@ export default function Page() {
                     <p
                       className={
                         errors.password
-                          ? `text-pink-600 border border-pink-600 bg-pink-300/90 pl-2 py-0.5 rounded-lg`
+                          ? `text-red-600 border bg-pink-300/90 font-bold pl-2 py-2 rounded-md`
                           : "hidden"
                       }
                     >
