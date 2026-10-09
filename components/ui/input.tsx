@@ -10,6 +10,7 @@ type inputProps = {
   accept?: string;
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
 export default function Input(props: inputProps) {
@@ -23,6 +24,7 @@ export default function Input(props: inputProps) {
       accept={props.accept ? props.accept : undefined}
       value={props.value}
       onChange={props.onChange ? props.onChange : undefined}
+      onBlur={props.onChange ? props.onChange : undefined}
     />
   );
 }
