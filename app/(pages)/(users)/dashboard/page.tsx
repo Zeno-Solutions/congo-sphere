@@ -6,6 +6,7 @@ import Contenaire from "@/components/Contenaire";
 import Image from "next/image";
 export default function DashboardPage() {
   const upcoming = events.slice(0, 3);
+  const nextEvent = upcoming[0];
   const userStat = [
     { label: "Événements", value: 12, text: "En préparation ou publiés" },
     { label: "Tickets", value: 8, text: "Réservés ou confirmés" },
@@ -113,26 +114,35 @@ export default function DashboardPage() {
                   N’oubliez pas de confirmer votre présence et de partager le
                   lien d’invitation aux participants.
                 </p>
-                <div className="rounded-3xl bg-slate-950/50 p-5">
-                  <p className="text-base font-bold">{upcoming[0].title}</p>
-                  <p className="text-sm text-on-surface-variant mt-1">
-                    {upcoming[0].location}
-                  </p>
-                  <div className="mt-4 flex flex-col gap-2 text-sm text-on-surface-variant">
-                    <span className="inline-flex items-center gap-2">
-                      <Calendar className="text-purple-500" size={14} />{" "}
-                      {new Date(upcoming[0].date).toLocaleDateString("fr-FR", {
-                        weekday: "long",
-                        day: "numeric",
-                        month: "long",
-                      })}
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin size={14} className="text-purple-500" />{" "}
-                      {upcoming[0].location}
-                    </span>
+                {nextEvent ? (
+                  <div className="rounded-3xl bg-slate-950/50 p-5">
+                    <p className="text-base font-bold">{nextEvent.title}</p>
+                    <p className="text-sm text-on-surface-variant mt-1">
+                      {nextEvent.location}
+                    </p>
+                    <div className="mt-4 flex flex-col gap-2 text-sm text-on-surface-variant">
+                      <span className="inline-flex items-center gap-2">
+                        <Calendar className="text-purple-500" size={14} />{" "}
+                        {new Date(nextEvent.startDate).toLocaleDateString(
+                          "fr-FR",
+                          {
+                            weekday: "long",
+                            day: "numeric",
+                            month: "long",
+                          },
+                        )}
+                      </span>
+                      <span className="inline-flex items-center gap-2">
+                        <MapPin size={14} className="text-purple-500" />{" "}
+                        {nextEvent.location}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <p className="rounded-3xl bg-slate-950/50 p-5 text-sm text-on-surface-variant">
+                    Aucun événement à venir pour le moment.
+                  </p>
+                )}
               </div>
             </div>
           </section>

@@ -53,7 +53,7 @@ export default function TicketPage({ params }: TicketPageProps) {
                                         <p className='text-sm uppercase tracking-[0.3em] text-on-surface-variant mb-3'>Date</p>
                                         <div className='flex items-center gap-2 text-base font-semibold'>
                                             <Calendar size={18} className='text-primary' />
-                                            {new Date(event.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                                            {new Date(event.startDate).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
                                         </div>
                                     </div>
                                     <div className='rounded-3xl bg-surface-container-high p-5'>

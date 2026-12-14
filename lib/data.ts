@@ -1,18 +1,16 @@
-import { API_BASE_URL } from "@/api/config/api";
-import { backend } from "@/api/test";
+import type { Event } from "@/types/types";
 
-async function fetchEvents() {
+async function fetchEvents(): Promise<Event[]> {
   try {
     const response = await fetch("http://localhost:8000/el");
 
     if (!response.ok) {
       throw new Error("Failed to fetch events");
     }
-    return response.json();
+    return (await response.json()) as Event[];
   } catch (error) {
     console.error("Error fetching events:", error);
-
-    // redirect("/error");
+    return [];
   }
 }
 
@@ -32,12 +30,12 @@ export function getEventsByCategory(category: string) {
 export function getUpcomingEvents() {
   const now = new Date();
   return events.filter(
-    (event: { date: string }) => new Date(event.date) >= now,
+    (event: Event) => new Date(event.startDate) >= now,
   );
 }
 
 export function getFeaturedEvents() {
-  return events.filter((event: { tags: string[] }) =>
-    event.tags.includes("Featured Experience"),
+  return events.filter((event: Event) =>
+    event.tags?.includes("Featured Experience"),
   );
 }

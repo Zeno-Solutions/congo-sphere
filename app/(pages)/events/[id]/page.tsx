@@ -105,9 +105,9 @@ export default function EventDetailPage() {
                   <div className="flex items-center gap-2">
                     <Calendar size={20} className="text-purple-500" />
                     <span className="font-medium text-sm">
-                      {formatDate(event.date)}
+                      {formatDate(event.startDate)}
                       {event.endDate &&
-                        event.endDate !== event.date &&
+                        event.endDate !== event.startDate &&
                         ` - ${formatDate(event.endDate)}`}
                     </span>
                   </div>
@@ -147,7 +147,9 @@ export default function EventDetailPage() {
                   </span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-black font-headline">
-                      ${event.price}
+                      {event.price !== undefined
+                        ? `$${event.price}`
+                        : "Non communiqué"}
                     </span>
                     <span className="text-on-surface-variant text-sm">
                       / ticket
@@ -163,7 +165,9 @@ export default function EventDetailPage() {
                         Availability
                       </p>
                       <p className="text-sm font-medium">
-                        {event.availableTickets} Tickets Remaining
+                        {event.availableTickets !== undefined
+                          ? `${event.availableTickets} Tickets Remaining`
+                          : "Disponibilité non communiquée"}
                       </p>
                     </div>
                   </div>
@@ -174,7 +178,9 @@ export default function EventDetailPage() {
                         Registration Closes
                       </p>
                       <p className="text-sm font-medium">
-                        {formatDate(event.registrationDeadline)}
+                        {event.registrationDeadline
+                          ? formatDate(event.registrationDeadline)
+                          : "Non communiquée"}
                       </p>
                     </div>
                   </div>

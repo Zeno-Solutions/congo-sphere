@@ -15,7 +15,9 @@ function matchesSearch(event: (typeof events)[number], query: string) {
     event.description.toLowerCase().includes(normalized) ||
     event.location.toLowerCase().includes(normalized) ||
     event.category.toLowerCase().includes(normalized) ||
-    event.tags.some((tag: string) => tag.toLowerCase().includes(normalized))
+    event.tags?.some((tag: string) =>
+      tag.toLowerCase().includes(normalized),
+    )
   );
 }
 

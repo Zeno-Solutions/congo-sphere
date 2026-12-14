@@ -47,6 +47,10 @@ export interface Event {
   isFeatured: boolean;
   category: string;
   eventType: EventType;
+  tags?: string[];
+  price?: number;
+  availableTickets?: number;
+  registrationDeadline?: string;
   createdAt: string;
   updatedAt: string;
   participants: EventParticipant[];

@@ -14,18 +14,18 @@ export function generateEventMetadata(id: string): Metadata {
     return {
         title: `${event.title} | Congo Sphere`,
         description: event.description,
-        keywords: [...event.tags, event.category, 'event', 'experience', 'Congo Sphere'],
+        keywords: [...(event.tags ?? []), event.category, 'event', 'experience', 'Congo Sphere'],
         openGraph: {
             title: event.title,
             description: event.description,
-            images: [event.image],
+            images: [event.imageUrl],
             type: 'website',
         },
         twitter: {
             card: 'summary_large_image',
             title: event.title,
             description: event.description,
-            images: [event.image],
+            images: [event.imageUrl],
         },
     }
 }
